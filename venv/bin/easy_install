@@ -1,4 +1,4 @@
-#!/home/brunocampos01/projetos/projetos_python/curso/venv/bin/python2.7
+#!/home/brunocampos01/projetos/projetos_python/venv/bin/python
 
 # -*- coding: utf-8 -*-
 import re
