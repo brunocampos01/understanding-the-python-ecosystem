@@ -26,8 +26,6 @@ projects: []
 ---
 # Stack
 
-<img src="../../img/stack.gif" align="right" width="60%" weight="100%"/>
-
 - Insert = **push**
 - Remove = **pop**
 - Element on top = **peek**
@@ -37,8 +35,6 @@ projects: []
 - **FILO - First In Last Out**: In a stack, the first element to be inserted is the last to be removed.
 - A new element is always inserted at the top of the stack.
 - An element is always removed from the top of the stack.
-
-<img src="../../img/stack.png" align="center" width="70%" weight="300" />
 
 
 
@@ -66,55 +62,50 @@ source = inspect.getsource(stack)
 print(source)
 ```
 
-    class Stack(object):
-    
+    class Stack:
+
         def __init__(self):
-            """Constructor"""
             self.stack = []
             self.count = 0
-    
+
         def push(self, element):
-            """Insert on top stack"""
+            """Insert on top of stack."""
             self.stack.append(element)
             self.count += 1
-    
+
         def pop(self):
-            """Remove on top stack"""
+            """Remove and return the top element of the stack."""
             if not self.is_empty():
-                self.stack.pop(self.count - 1)
                 self.count -= 1
-    
+                return self.stack.pop(self.count)
+            return None
+
         def remove_all_elements(self):
-            """Remove all"""
+            """Remove all elements."""
             self.stack = []
-    
+            self.count = 0
+
         def get_top(self):
-            """Get the last"""
+            """Get the top element without removing it."""
             if not self.is_empty():
                 return self.stack[-1]
-    
             return None
-    
-        def is_empty(self):
-            """Check if the stack is empty"""
-            if self.count == 0:
-                return True
-    
-            return False
-    
-        def get_length(self):
-            """Return the size"""
+
+        def is_empty(self) -> bool:
+            """Check if the stack is empty."""
+            return self.count == 0
+
+        def get_length(self) -> int:
+            """Return the size."""
             return self.count
-    
+
         def show_stack(self):
-            """Show each element on stack"""
-            if not self.is_empty():
-                print('sssssssssss')
+            """Show each element on stack."""
+            if self.is_empty():
+                print('Stack is empty')
+            else:
                 for e in reversed(self.stack):
                     print(e)
-            else:
-                print('Stack is empty')
-    
 
 
 ### Tests
@@ -139,7 +130,6 @@ stack_obj.push('Flamengo')
 stack_obj.show_stack()
 ```
 
-    sssssssssss
     Flamengo
     2
     1
@@ -164,13 +154,12 @@ print(stack_obj.get_length())
 
 
 ```python
-# clear last stack
+# remove the top element
 stack_obj.pop()
 
 stack_obj.show_stack()
 ```
 
-    sssssssssss
     2
     1
 
@@ -183,7 +172,8 @@ stack_obj.remove_all_elements()
 stack_obj.show_stack()
 ```
 
-    sssssssssss
+    Stack is empty
+
 
 
 ---

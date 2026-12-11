@@ -1,11 +1,16 @@
-class Tree(object):
+class Tree:
     def __init__(self):
         self.left = None
         self.right = None
         self.i = None
 
 
-def initializeTreeA():
+def initialize_tree_a():
+    r"""
+      2
+     / \
+    1   3
+    """
     root = Tree()
     root.i = 2
 
@@ -21,15 +26,15 @@ def initializeTreeA():
     return root
 
 
-def initializeTreeB():
-    """"
+def initialize_tree_b():
+    r"""
     Is this a binary tree, or a binary search tree?
-    B: Is not a BST (7 > 6)
-                      6
-                     / \
-                     4  10
-                    / \  \
-                   1  7  12
+    B: Is not a BST (7 > 6, but 7 is in the left subtree of 6)
+          6
+        /   \
+       4     10
+      / \      \
+     1   7      12
     """
     root = Tree()
     root.i = 6
@@ -64,40 +69,46 @@ def validation_tree(node):
     """
     Validate whether the tree is a valid BST using a stack.
 
-    - First, walk the left edge of the tree until reaching a leaf.
-    - The stack must have the largest element at the bottom.
+    - Walk an in-order traversal (left -> node -> right) with a stack.
+    - In a BST the in-order traversal is strictly increasing, so each
+      popped value must be greater than the previous popped value.
+    - Unlike collecting every value in a list first, this only keeps
+      the previous value, so it can stop at the first wrong node.
     """
     print("\n---validation tree with stack---")
 
     stack = []
-    cont = 0
-    root = node
+    previous = None
+    current = node
 
-    while cont < 1:
-
+    while current is not None or stack:
         # walk left until leaf
-        if root is not None:
-            stack.append(root)
-            print("push =", root.i)
-            root = root.left
+        while current is not None:
+            stack.append(current)
+            print("push =", current.i)
+            current = current.left
 
-        else:
-            if (len(stack) > 0):
-                root = stack.pop()
-                print('pop= ', root.i)
-                root = root.right
-            else:
-                cont = 1
+        current = stack.pop()
+        print("pop =", current.i)
+
+        if previous is not None and current.i <= previous:
+            print(f"Tree not valid in node = {current.i} "
+                  f"(comes after {previous})")
+            return False
+
+        previous = current.i
+        current = current.right
+
+    return True
 
 
 def main():
     print("Tree A")
-    validation_tree(initializeTreeA())
+    print(f"Tree A valid: {validation_tree(initialize_tree_a())}")
 
     print("\nTree B")
-    validation_tree(initializeTreeB())
+    print(f"Tree B valid: {validation_tree(initialize_tree_b())}")
 
 
-# run
 if __name__ == "__main__":
     main()

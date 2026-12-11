@@ -15,10 +15,10 @@ def main():
             data, address = server.recvfrom(1024)
 
             print("Message received from", str(address))
-            print("Received from client:", str(data))
+            print("Received from client:", data.decode())
 
-            answer = 'Echo response => ' + str(data)
-            server.sendto(data, address)
+            answer = 'Echo response => ' + data.decode()
+            server.sendto(answer.encode(), address)
     finally:
         server.close()
 

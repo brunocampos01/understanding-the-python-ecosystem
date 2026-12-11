@@ -4,7 +4,7 @@ import sys
 
 def fibonacci(input_number):
     previous, nxt = 0, 1
-    for number in range(input_number):
+    for _ in range(input_number):
         previous, nxt = nxt, previous + nxt
 
     return previous

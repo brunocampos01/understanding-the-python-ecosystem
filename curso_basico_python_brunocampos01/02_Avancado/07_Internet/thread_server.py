@@ -26,7 +26,7 @@ class HandlesClientRequests(BaseRequestHandler):
                 break
 
             answer = 'Echo response => {data} at {time}'.format(
-                data=data, time=now()
+                data=data.decode(), time=now()
             )
 
             self.request.send(answer.encode())
