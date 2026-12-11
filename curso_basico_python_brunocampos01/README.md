@@ -1,5 +1,5 @@
 # Curso de Python
 
-Este curso agora tem um repositório próprio: **[brunocampos01/curso-de-python](https://github.com/brunocampos01/curso-de-python)**. O histórico dos commits foi junto.
+O **[Curso de Python](https://brunocampos01.github.io/curso-de-python/)** tem seu próprio site. Os notebooks e o histórico estão no [repositório do curso](https://github.com/brunocampos01/curso-de-python).
 
-> This course moved to its own repository: [brunocampos01/curso-de-python](https://github.com/brunocampos01/curso-de-python).
+> The **[Python Course](https://brunocampos01.github.io/curso-de-python/)** has its own website. You can find the notebooks and commit history in the [course repository](https://github.com/brunocampos01/curso-de-python).

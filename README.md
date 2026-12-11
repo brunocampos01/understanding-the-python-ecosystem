@@ -82,7 +82,7 @@ Extra topics.
 | [`environment/`](environment) | Makefile, Dockerfile and Jupyter configuration to [prepare a Python environment anywhere](environment/how-prepare-python-env-in-anywhere.md) |
 | [`docs/`](docs) | Slides of a Python seminar (Portuguese) |
 
-Learning Python from scratch? The free **[Curso de Python](https://github.com/brunocampos01/curso-de-python)** (in Portuguese) moved to its own repository.
+Learning Python from scratch? The free **[Curso de Python](https://brunocampos01.github.io/curso-de-python/)** (in Portuguese) has its own website. The notebooks and commit history are in the [course repository](https://github.com/brunocampos01/curso-de-python).
 
 Run the unit tests from the project's root directory:
 ```bash
