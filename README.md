@@ -73,7 +73,6 @@ Extra topics.
 
 | Folder | What you find there |
 | ------ | ------------------- |
-| [`curso_basico_python_brunocampos01/`](curso_basico_python_brunocampos01) | A Python course in Portuguese, as Jupyter notebooks: basics, advanced topics, object orientation, design patterns and data structures |
 | [`structure_python_files/`](structure_python_files) | How to structure a script with `main()` and `if __name__ == "__main__"` |
 | [`fundamentals/`](fundamentals) | Small examples: arguments, argument unpacking, docstrings, iterators and tracebacks |
 | [`example_imports/`](example_imports) | Import styles, and how to find data files with `__file__` |
@@ -82,6 +81,8 @@ Extra topics.
 | [`exercises/`](exercises) | Exercises with unit tests: find files recursively, and threads that share work |
 | [`environment/`](environment) | Makefile, Dockerfile and Jupyter configuration to [prepare a Python environment anywhere](environment/how-prepare-python-env-in-anywhere.md) |
 | [`docs/`](docs) | Slides of a Python seminar (Portuguese) |
+
+Learning Python from scratch? The free **[Curso de Python](https://github.com/brunocampos01/curso-de-python)** (in Portuguese) moved to its own repository.
 
 Run the unit tests from the project's root directory:
 ```bash
