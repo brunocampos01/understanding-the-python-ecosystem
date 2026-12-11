@@ -44,10 +44,11 @@ def create_statement(type_metric, **context):
 
 
 if __name__ == '__main__':
-    create_statement(type_metric='modules',
-                     execution_date='2020-01-01',
-                     module_name='search',
-                     status='SUCCESS',
-                     start_time='15:00',
-                     end_time='16:30',
-                     execution_time='1:30')
+    statement = create_statement(type_metric='modules',
+                                 execution_date='2020-01-01',
+                                 module_name='search',
+                                 status='SUCCESS',
+                                 start_time='15:00',
+                                 end_time='16:30',
+                                 execution_time='1:30')
+    print(statement)
