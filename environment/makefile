@@ -3,14 +3,13 @@
 # Author:        brunocampos01
 # ----------------------------------- #
 
-.PHONY: clean data install_dependencies
+.PHONY: clean install_dependencies test_environment
 #################################################################################
 # GLOBALS                                                                       #
 #################################################################################
 
 PROJECT_DIR := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
-PROFILE = default
-PROJECT_NAME = PROJECT_DIR
+PROJECT_NAME := $(notdir $(PROJECT_DIR))
 PYTHON_INTERPRETER = python3
 
 #################################################################################
@@ -19,17 +18,17 @@ PYTHON_INTERPRETER = python3
 
 ## Install Python Dependencies
 install_dependencies:
-	sudo apt install python3
-	sudo apt install build-essential \
-	                   software-properties-common \
-                       libssl-dev \
-                       libffi-dev \
-                       python3-dev \
-                       python3-venv \
-                       python3-pip \
-					   python3-setuptools \
-					   python3-pkg-resources
-	$(PYTHON_INTERPRETER) -m pip install -U pip setuptools wheel virtualenv
+	sudo apt update
+	sudo apt install -y \
+		build-essential \
+		software-properties-common \
+		libssl-dev \
+		libffi-dev \
+		python3 \
+		python3-dev \
+		python3-venv \
+		python3-pip \
+		python3-setuptools
 
 ## Delete all compiled Python files
 clean:
@@ -38,11 +37,11 @@ clean:
 	rm -fr .eggs/
 	rm -fr .ipynb_checkpoints/
 	find . -type f -name "*.py[co]" -delete
-	find . -type d -name "__pycache__" -delete
+	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
 
 ## Test that the Python environment is set up correctly
 test_environment:
-	$(PYTHON_INTERPRETER) test_environment.py
+	$(PYTHON_INTERPRETER) $(PROJECT_DIR)/test_environment.py
 
 #################################################################################
 # Self Documenting Commands                                                     #

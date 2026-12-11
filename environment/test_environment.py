@@ -1,30 +1,24 @@
 import sys
 
-REQUIRED_PYTHON = "python3"
+# Keep in step with python_version in the Pipfile
+REQUIRED_PYTHON = (3, 11)
 
 
-def check_python_version(python_req: str):
-    # major = 3
-    system_major = sys.version_info.major
+def check_python_version(required: tuple) -> None:
+    found = sys.version_info[:2]
 
-    if python_req == "python":
-        required_major = 2
-    elif python_req == "python3":
-        required_major = 3
-    else:
-        raise ValueError("Unrecognized python interpreter: {}"
-                         .format(python_req))
+    if found < required:
+        raise SystemExit(
+            "This project requires Python {}.{}+. Found: Python {}"
+            .format(*required, sys.version)
+        )
 
-    if system_major != required_major:
-        raise TypeError("This project requires Python {}. Found: Python {}"
-                        .format(required_major, sys.version))
-    else:
-        print("Python Version: {}".format(sys.version))  # e.g. 3.11
-        print("Development environment passes all tests!")
+    print("Python Version: {}".format(sys.version))
+    print("Development environment passes all tests!")
 
 
 def main():
-    check_python_version(python_req = REQUIRED_PYTHON)
+    check_python_version(REQUIRED_PYTHON)
 
 
 if __name__ == "__main__":

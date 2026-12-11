@@ -45,6 +45,7 @@ nosetests.xml
 coverage.xml
 *.cover
 .hypothesis/
+.pytest_cache/
 
 # Translations
 *.mo
@@ -94,7 +95,6 @@ env.bak/
 venv.bak/
 
 # Virtualenv
-.Python
 [Bb]in
 [Ii]nclude
 [Ll]ib
@@ -102,7 +102,6 @@ venv.bak/
 [Ll]ocal
 [Ss]cripts
 pyvenv.cfg
-.venv
 pip-selfcheck.json
 
 # Spyder project settings
@@ -115,6 +114,9 @@ pip-selfcheck.json
 # mkdocs documentation
 /site
 
+# Ruff
+.ruff_cache/
+
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -126,6 +128,10 @@ dmypy.json
 # IDEs and editors
 .vscode/*
 .idea/*
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # paths
 notebooks/

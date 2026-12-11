@@ -6,8 +6,10 @@
 ## Running in Local
 Install Python dependencies, test the Python environment, and delete all compiled Python files.
 
+Run these commands from the project's root directory (`-C environment` tells `make` where the makefile is).
+
 ```shell script
-make help
+make -C environment help
 
 # Available rules:
 
@@ -17,9 +19,9 @@ make help
 ```
 
 ```shell script
-make install_dependencies
-make test_environment
-make clean
+make -C environment install_dependencies
+make -C environment test_environment
+make -C environment clean
 ```
 
 ---
@@ -27,7 +29,7 @@ make clean
 ## Running in Virtual Environment
 1. Create virtual environment
 ```shell script
-virtualenv -p python3 venv
+python3 -m venv venv
 ```
 
 2. Activate this semi-isolated environment
@@ -35,18 +37,26 @@ virtualenv -p python3 venv
 source venv/bin/activate
 ```
 
-3. Install the libraries
+3. Install the libraries (if the project has a `requirements.txt`)
 ```shell script
-pip3 install -r requirements.txt
+pip install -r requirements.txt
+```
+
+To create a `requirements.txt` from a folder of notebooks, use [create_requirements_from_notebook.sh](create_requirements_from_notebook.sh):
+```shell script
+./environment/create_requirements_from_notebook.sh <NOTEBOOKS_DIR>
 ```
 
 ---
 
 ## Running in Container
-You must be in the project's root directory.
+You must be in the project's root directory. The image runs Jupyter Notebook on port 8888.
+On Linux, add `sudo` before `docker` if your user is not in the `docker` group.
 ```sh
 name_project=$(basename "$(pwd)")
-echo $name_project
-sudo docker build --no-cache -t $name_project -f src/environment/container/Dockerfile .
-sudo docker run -it -p 8888:8888 $name_project
+echo "$name_project"
+docker build --no-cache -t "$name_project" -f environment/container/Dockerfile .
+docker run -it -p 8888:8888 "$name_project"
 ```
+
+Open the `http://127.0.0.1:8888/?token=...` link printed in the terminal.
