@@ -13,7 +13,7 @@ This topic describes how to set up the environment for Python development.
 - [Preparing the Environment for the Python](#preparing-the-environment-for-the-python)
 - [Check Python Configuration](#check-python-configuration)
 - [Advanced settings of Python](#advanced-settings-of-python)
-- [What is a virtual environment and how it works](#What-is-a-virtual-environment-and-how-it-works)
+- [What is a virtual environment and how it works](#what-is-a-virtual-environment-and-how-it-works)
 
 <br/>
 
@@ -68,6 +68,28 @@ Extra topics.
 - [Why Is CPython Written in C and Not Python?](https://realpython.com/cpython-source-code-guide/#why-is-cpython-written-in-c-and-not-python)
 
 <br/>
+
+:open_file_folder: **_Hands-on Code in this Repository_**
+
+| Folder | What you find there |
+| ------ | ------------------- |
+| [`structure_python_files/`](structure_python_files) | How to structure a script with `main()` and `if __name__ == "__main__"` |
+| [`fundamentals/`](fundamentals) | Small examples: arguments, argument unpacking, docstrings, iterators and tracebacks |
+| [`example_imports/`](example_imports) | Import styles, and how to find data files with `__file__` |
+| [`config_files/`](config_files) | Configuration by environment, config modules loaded at runtime, `.ini` and `.json` files, and environment variables |
+| [`logging_config/`](logging_config) | Configure `logging` from an `.ini` file |
+| [`exercises/`](exercises) | Exercises with unit tests: find files recursively, and threads that share work |
+| [`environment/`](environment) | Makefile, Dockerfile and Jupyter configuration to [prepare a Python environment anywhere](environment/how-prepare-python-env-in-anywhere.md) |
+| [`docs/`](docs) | Slides of a Python seminar (Portuguese) |
+
+Learning Python from scratch? The free **[Curso de Python](https://brunocampos01.github.io/curso-de-python/)** (in Portuguese) has its own website. The notebooks and commit history are in the [course repository](https://github.com/brunocampos01/curso-de-python).
+
+Run the unit tests from the project's root directory:
+```bash
+python -m unittest discover -v
+```
+
+<br/>
 <br/>
 <br/>
 
@@ -95,9 +117,9 @@ Extra topics.
     python3-pkg-resources
   ```
   
-  Now, the environment is done to install Python
+  Now the environment is ready to install Python
   ```bash
-  sudo apt install python
+  sudo apt install python3
   ```
   <br/>
 </details>
@@ -170,8 +192,8 @@ sudo update-alternatives --list python
 ## **Advanced settings of Python**
 
 <details>	
-   <summary><b> Install multiples Python versions</b></summary>
-  <!-- ### **Install multiples Python versions** -->
+   <summary><b> Install multiple Python versions</b></summary>
+  <!-- ### **Install multiple Python versions** -->
   Sometimes you might work on different projects simultaneously with different versions of Python. Normally using Anaconda is the easiest solution, however, there are restrictions.
   
   1. Add repository
@@ -203,17 +225,17 @@ sudo update-alternatives --list python
 </details>
 
 <details>	
-   <summary><b> Install multiples Python versions Using Pyenv</b></summary>
-  <!-- ### **Install multiples Python versions** -->
+   <summary><b> Install multiple Python versions Using Pyenv</b></summary>
+  <!-- ### **Install multiple Python versions** -->
   
-  1. Add dependencies
-     ```bash
-     sudo apt install curl -y
-     ```
-  
-  2. Update packages
+  1. Update packages
      ```bash
      sudo apt update -y
+     ```
+
+  2. Add dependencies (pyenv builds Python from source, see the [build dependencies](https://github.com/pyenv/pyenv/wiki#suggested-build-environment))
+     ```bash
+     sudo apt install curl -y
      ```
 
   3. Install pyenv
@@ -221,10 +243,11 @@ sudo update-alternatives --list python
      curl https://pyenv.run | bash
      ```
 
-  4. Add these three lines to .bashrc or .zshrc
+  4. Add these lines to `~/.bashrc` (for zsh, use `~/.zshrc` and `pyenv init - zsh`)
      ```bash
-     export PATH="$HOME/.pyenv/bin:$PATH"
-     eval "$(pyenv init --path)"
+     export PYENV_ROOT="$HOME/.pyenv"
+     [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+     eval "$(pyenv init - bash)"
      eval "$(pyenv virtualenv-init -)"
      ```
 
@@ -232,6 +255,12 @@ sudo update-alternatives --list python
      ```bash
      exec $SHELL
      pyenv --version
+     ```
+
+  6. Install a Python version and make it the default
+     ```bash
+     pyenv install 3.12
+     pyenv global 3.12
      ```
      
   <br/>
@@ -297,22 +326,22 @@ sudo update-alternatives --list python
     <summary><b> Set Python's Environment Variables</b></summary>
   
   <!-- ### **Set Python's Environment Variables** -->
-  - `PYTHONPATH` is an environment variable which you can set to add additional directories where python will look for modules and packages. Example: [Apache Airflow](https://airflow.apache.org/) read `dag/` folder and add automatically any file that is in this directory. 
-  - To interpreter `PYTHONHOME` indicate standard packages.
+  - `PYTHONPATH` is an environment variable which you can set to add additional directories where Python will look for modules and packages. Example: [Apache Airflow](https://airflow.apache.org/) adds its `dags/` folder to `sys.path`, so any module in this directory can be imported.
+  - `PYTHONHOME` changes where Python looks for its standard library. You rarely need it, and a wrong value stops Python from starting.
   
   <br/>
   
    <details>
      <summary><b>    Set PYTHONPATH</b></summary>
     
-   1. Open profile
+   1. Open your profile (no `sudo`: the file belongs to your user)
       ```bash
-      sudo vim ~/.bashrc
+      vim ~/.bashrc
       ```
     
-   2. Insert Python PATH
+   2. Add your directory to `PYTHONPATH`
       ```bash
-      export PYTHONHOME=/usr/bin/python<NUMBER_VERSION>
+      export PYTHONPATH="/path/to/my/modules:$PYTHONPATH"
       ```
     
    3. Update profile/bashrc
@@ -320,12 +349,13 @@ sudo update-alternatives --list python
       source ~/.bashrc
       ```
     
-   4. Test
-      ```bash
+   4. Test: the new directory comes right after `''` (the current directory)
+      ```python
       >>> import sys
       >>> from pprint import pprint
       >>> pprint(sys.path)
       ['',
+       '/path/to/my/modules',
        '/usr/lib/python311.zip',
        '/usr/lib/python3.11',
        '/usr/lib/python3.11/lib-dynload',
@@ -334,7 +364,7 @@ sudo update-alternatives --list python
       ```
       
       Example with Apache Airflow
-      ```bash
+      ```python
       >>> import sys
       >>> from pprint import pprint
       >>> pprint(sys.path)
@@ -385,7 +415,8 @@ Python can run in a virtual environment with **isolation** from the system.
   
   #### **Symbolic link**
   - `sys.prefix` points to the virtual environment directory.
-  - `sys.base.prefix` points to the **non-virtual** environment.
+  - `sys.base_prefix` points to the **non-virtual** environment.
+  - Inside a virtual environment `sys.prefix != sys.base_prefix`. Python finds the base installation by reading the `pyvenv.cfg` file next to the environment's binary.
   
   #### **Folder of virtual environment**
   ```bash
@@ -617,7 +648,11 @@ Python can run in a virtual environment with **isolation** from the system.
   
   3. Activate environment
      ```bash
-     pipenv run
+     pipenv shell
+     ```
+     Or run one command inside the environment without activating it
+     ```bash
+     pipenv run python main.py
      ```
   
   4. Install packages with Pipfile
@@ -665,7 +700,7 @@ Python can run in a virtual environment with **isolation** from the system.
 <br/>
 
 ## **Requirements File**
-`Requirements.txt` is file containing a list of items to be installed using pip install.
+`requirements.txt` is a file containing a list of packages to be installed using `pip install`.
 
 <details>	
   <summary><b> Principal Commands</b></summary>
@@ -698,7 +733,7 @@ Python can run in a virtual environment with **isolation** from the system.
 
 ## **Deterministic Build**
 <!-- ### **The issue with Pip** -->
-Using pip and `requirements.txt` file, have a **real issue here is that the build isn’t [deterministic](https://pt.wikipedia.org/wiki/Algoritmo_determin%C3%ADstico)**. What I mean by that is, given the same input (the `requirements.txt` file), pip does not always produce the same environment.
+Using pip with a `requirements.txt` file has a **real issue: the build isn’t [deterministic](https://pt.wikipedia.org/wiki/Algoritmo_determin%C3%ADstico)**. What I mean by that is, given the same input (the `requirements.txt` file), pip does not always produce the same environment, because the dependencies of your dependencies are not pinned.
 
 
 ### **pip-tools**
@@ -708,7 +743,7 @@ A set of command line tools to help you keep your pip-based packages fresh and e
 - Distinguish direct dependencies and versions
 - Freeze a set of exact packages and versions that we know work
 - Make it reasonably easy to update packages
-- Take advantage of pip's hash checking to give a little more confidence that packages haven't been modified (DNS attack)
+- Take advantage of pip's hash checking to give a little more confidence that packages haven't been modified (e.g. a tampered package on a mirror or a man-in-the-middle attack)
 - Stable
 
 <details>	
@@ -719,18 +754,20 @@ A set of command line tools to help you keep your pip-based packages fresh and e
   pip install pip-tools
   ```
   
-  2. Get packages's version
+  2. List only your **direct** dependencies in `requirements.in` (not the output of `pip freeze`, which mixes in every indirect dependency)
   ```bash
-  pip3 freeze > requirements.in
+  # requirements.in
+  requests
+  flask>=3.0
   ```
   
-  3. Generate hashes and list dependencies
+  3. Pin every dependency, including the indirect ones, with hashes
   ```bash
   pip-compile --generate-hashes requirements.in
   ```
-  output: [requirements.txt](requirements.txt)
+  output: `requirements.txt`
   
-  4. Install packages with hash checking
+  4. Make the environment match `requirements.txt` exactly (installs, upgrades and removes packages, with hash checking)
   ```bash
   pip-sync requirements.txt
   ```
@@ -784,26 +821,31 @@ Therefore, for a CPU-bound task in Python, single-process multi-thread Python pr
 
   Historically, removing the GIL would have made **Python 3 slower in comparison to Python 2** in single-threaded performance. Another problem was that removing the GIL would **break existing C extensions** which depend heavily on it.
   <br/>
-  However, [PEP 703](https://peps.python.org/pep-0703/) was **accepted in October 2023**, and **Python 3.13** (released October 2024) includes **experimental free-threaded mode** where the GIL can be disabled:
+  However, [PEP 703](https://peps.python.org/pep-0703/) was **accepted in October 2023**. **Python 3.13** (released October 2024) ships an **experimental free-threaded build** where the GIL is disabled, and since **Python 3.14** (released October 2025, [PEP 779](https://peps.python.org/pep-0779/)) this build is **officially supported**, but still optional: it is a separate executable.
   
   ```bash
-  # Run Python 3.13 without the GIL
-  python3.13t script.py
+  # Run with the free-threaded build (the GIL is disabled by default)
+  python3.14t script.py
   
-  # Or disable at runtime
-  PYTHON_GIL=0 python3.13 script.py
-  python3.13 -X gil=0 script.py
+  # Keep the GIL disabled even when a C extension that does not
+  # declare free-threading support is imported
+  PYTHON_GIL=0 python3.14t script.py
+  python3.14t -X gil=0 script.py
   ```
+  
+  **NOTE:** `PYTHON_GIL` and `-X gil` only work with the free-threaded build. The default build (`python3.14`) always has the GIL, and `PYTHON_GIL=0 python3.14` stops with `Fatal Python error: ... Disabling the GIL is not supported by this build`.
   
   ```python
   # Check GIL status at runtime
   import sys
+  import sysconfig
   print(sys._is_gil_enabled())  # Python 3.13+
+  print(sysconfig.get_config_var("Py_GIL_DISABLED"))  # 1 = free-threaded build
   ```
   
   **Key points about free-threaded Python:**
-  - The free-threaded build uses `python3.13t` (the "t" suffix means "threaded")
-  - It is still **experimental** -- not all C extensions support it yet
+  - The free-threaded build uses `python3.13t` / `python3.14t` (the "t" suffix means "threaded")
+  - It was **experimental** in 3.13 and is **supported but optional** since 3.14 -- not all C extensions support it yet
   - Performance varies by workload: some CPU-bound tasks see significant speedups, while single-threaded code may be slightly slower
   - C extension authors must explicitly opt in via `Py_mod_gil` slot
   
@@ -820,6 +862,16 @@ Therefore, for a CPU-bound task in Python, single-process multi-thread Python pr
 2. Parse the stream of tokens into an Abstract Syntax Tree (AST): `Parser/parser.c`
 3. Transform AST into a Control Flow Graph: `Python/compile.c`
 4. Emit bytecode based on the Control Flow Graph: `Python/compile.c`
+5. Execute the bytecode in the interpreter loop (the Python virtual machine): `Python/ceval.c`
+
+> NOTE: the paths are files of the [CPython source code](https://github.com/python/cpython), and they can move between versions.
+
+You can watch each step with modules of the standard library:
+```bash
+python -m tokenize script.py   # 1. tokens
+python -m ast script.py        # 2. abstract syntax tree (Python 3.9+)
+python -m dis script.py        # 4. bytecode
+```
 
 
 ---
@@ -831,11 +883,11 @@ When Python executes this statement:
 ```python
 import my_lib
 ```
-The interpreter searches `my_lib.py` a list of directories
+The interpreter searches for `my_lib.py` in a list of directories
 assembled from the following sources: <!-- montada a partir das seguintes fontes: -->
-- Current directory
+- The directory of the script being run (or the current directory, in the interactive shell)
 - The list of directories contained in the **PYTHONPATH** environment variable
-- In directory which Python was is installed. E.g. 
+- The installation-dependent defaults: the standard library and the `site-packages` directory. E.g. 
   <img src="images/show_path_lib.png"  align="center" height=auto width=80%/>
 
 
@@ -897,6 +949,8 @@ with ThreadPoolExecutor() as executor:
 
 # Async I/O
 import asyncio
+import aiohttp  # third-party: pip install aiohttp
+
 async def fetch_all(urls):
     async with aiohttp.ClientSession() as session:
         tasks = [session.get(url) for url in urls]
@@ -1008,7 +1062,7 @@ A lint, is a [static code analysis tool](https://en.wikipedia.org/wiki/Lint_(sof
 <details>	
   <summary><b> Pylint</b></summary>
 
-  [Pylint](https://pylint.org/) is a lint that checks for errors in Python code, tries to enforce a coding standard and looks for code smells. The principal features is:
+  [Pylint](https://pylint.org/) is a lint that checks for errors in Python code, tries to enforce a coding standard and looks for code smells. Its main features are:
   - Pylint follows the [PEP 8](https://peps.python.org/pep-0008/) style guide.
   - It's possible automate with Jenkins.
   - It is fully customizable through a `.pylintrc` file where you can choose which errors or agreements are relevant to you.
@@ -1170,7 +1224,7 @@ To make the code consistent and make sure it's readable the _style guides_ can h
 <details>
   <summary><b> Exception</b></summary> 
   
-  Limit the clausule `try:` minimal code necessary.
+  Limit the `try:` clause to the minimum code necessary.
   
   Yes:
   ```Python
@@ -1192,7 +1246,7 @@ To make the code consistent and make sure it's readable the _style guides_ can h
       return key_not_found(key)
   ```
   
-  - The goal to answer the question **"What went wrong?"** programmatically rather than just claiming that _"There was a problem"_
+  - The goal is to answer the question **"What went wrong?"** programmatically rather than just claiming that _"There was a problem"_
   <br/>
 </details>
 
@@ -1308,7 +1362,7 @@ Docstrings must have:
 	<a href="https://github.com/brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/github.png" width="30"></a>
 	<a href="https://medium.com/@brunocampos01" target="_blank"><img src="https://github.com/brunocampos01/brunocampos01/blob/main/images/medium.png" width="30">
 	</a>
-    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png",  align="right" />
+    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" align="right" />
     </a>
     <br/>
 </p>

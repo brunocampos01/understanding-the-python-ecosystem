@@ -1,31 +1,33 @@
-# Set the base image
+# Jupyter environment to run the notebooks of this repository.
+# Build from the repository root (see environment/how-prepare-python-env-in-anywhere.md):
+#   docker build -t understanding-the-python-ecosystem -f environment/container/Dockerfile .
 FROM python:3.11-slim
 
-# Set environment variables
-ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-RUN mkdir -p /usr/src/app
-COPY ./ /usr/src/app/
-
-# Update and install system packages
-RUN apt-get update && apt-get -yq dist-upgrade \
+# System tools. Installed first, so this layer stays cached when the code changes.
+RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        git \
        vim \
        tree \
        wget \
-    && apt-get autoclean \
     && rm -rf /var/lib/apt/lists/*
 
-# NOTE: Add a requirements.txt to the project root and uncomment the line below:
-# RUN pip install --no-cache-dir -r /usr/src/app/requirements.txt
+# Jupyter (needed by the CMD below) and the libraries the notebooks use
+RUN pip install --no-cache-dir notebook numpy pytest
 
-# Set up Jupyter configuration
-RUN mkdir -p $HOME/.jupyter/ \
-    && cp /usr/src/app/environment/jupyter_notebook_config.py $HOME/.jupyter/
+# Jupyter Server configuration
+COPY environment/jupyter_server_config.py /root/.jupyter/jupyter_server_config.py
 
-# Set working directory
 WORKDIR /usr/src/app
 
-# Run shell command for notebook on start
-CMD ["jupyter", "notebook", "--ip", "0.0.0.0", "--no-browser", "--allow-root"]
+# Project files last: changing a notebook does not rebuild the layers above
+COPY . .
+
+EXPOSE 8888
+
+CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--no-browser", "--allow-root"]

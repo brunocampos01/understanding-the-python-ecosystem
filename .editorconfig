@@ -1,5 +1,5 @@
 ##############################################################################
-# Helps Coding Styles 
+# Helps Coding Styles
 
 
 # References:
@@ -16,7 +16,8 @@ root = true
 # Always indent by 4 characters
 indent_size = 4
 
-# Docstrings and comments use max_line_length = 79
+# Code lines: max 79 characters (PEP 8).
+# Docstrings and comments should stop at 72 (PEP 8); editors only enforce 79.
 max_line_length = 79
 
 # Enforce Unix style line endings (\n only)
@@ -39,10 +40,18 @@ trim_trailing_whitespace = true
 [*.html]
 indent_size = 2
 
+# YAML files
+[*.{yml,yaml}]
+indent_size = 2
+
 # JSON files
 [*.json]
 indent_size = 2
 insert_final_newline = ignore
+
+# Jupyter notebooks (nbformat writes 1-space indentation)
+[*.ipynb]
+indent_size = 1
 
 # JavaScript files
 [**.min.js]
@@ -50,7 +59,7 @@ indent_style = ignore
 insert_final_newline = ignore
 
 # Makefiles
-[Makefile]
+[{Makefile,makefile}]
 indent_style = tab
 
 # Batch files

@@ -5,38 +5,38 @@ print("This is my file to demonstrate best practices.\n")
 
 
 def process_data(data: str) -> str:
-    """
-    Example function with docstrings and type annotations.
-    This file demonstrates best practices for writing a Python file using main().
+    """Example function with docstrings and type annotations.
 
-    :arg:
+    This file demonstrates best practices for writing a Python file
+    using main().
+
+    Args:
         data: The data to process.
-    :return:
-        The modified data as a string.
-    :raises:
-        None
+
+    Returns:
+        The modified data.
     """
     print("Beginning data processing...")
-    modified_data = data + " that has been modified"  # type: str
-    sleep(8)
+    modified_data = data + " that has been modified"
+    sleep(3)
     print("Data processing finished.")
 
     return modified_data
 
 
-def read_data_from_web():
+def read_data_from_web() -> str:
     print("Reading data from the Web")
     data = "Data from the web"
 
     return data
 
 
-def write_data_to_database(data):
+def write_data_to_database(data: str) -> None:
     print("Writing data to a database")
     print(data)
 
 
-def main():
+def main() -> None:
     data = read_data_from_web()
     modified_data = process_data(data)
     write_data_to_database(modified_data)
