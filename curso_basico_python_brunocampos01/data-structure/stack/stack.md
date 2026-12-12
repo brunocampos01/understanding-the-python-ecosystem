@@ -26,8 +26,6 @@ projects: []
 ---
 # Stack
 
-<img src="../../img/stack.gif" align="right" width="60%" weight="100%"/>
-
 - Insert = **push**
 - Remove = **pop**
 - Element on top = **peek**
@@ -38,7 +36,11 @@ projects: []
 - A new element is always inserted at the top of the stack.
 - An element is always removed from the top of the stack.
 
-<img src="../../img/stack.png" align="center" width="70%" weight="300" />
+```mermaid
+flowchart LR
+    A["Stack: A"] -->|push B| B["Stack: A, B (top)"]
+    B -->|pop returns B| C["Stack: A"]
+```
 
 
 
