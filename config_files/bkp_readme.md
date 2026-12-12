@@ -2,7 +2,7 @@
 ![License](https://img.shields.io/badge/Code%20License-MIT-blue.svg)
 ![Python 3](https://img.shields.io/badge/python-3-yellow.svg)
 
-<img src='images/python.png' align="center" height=auto width=80%>
+<img src="../images/python.png" alt="Python" align="center" height=auto width=80%>
 
 
 These guides aim to understand the development and execution environment of Python. In addition, I will cover topics ranging from language fundamentals, good practices, build, deploy, distribution to advanced language programming topics.
