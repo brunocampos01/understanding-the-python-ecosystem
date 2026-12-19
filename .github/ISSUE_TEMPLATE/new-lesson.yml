@@ -1,0 +1,16 @@
+name: Proposal for a new Lesson
+description: Propose the scope of a new Lesson.
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Proposed Module and Topic
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Learning goal and example
+      description: What will a Student be able to do after this Lesson?
+    validations:
+      required: true

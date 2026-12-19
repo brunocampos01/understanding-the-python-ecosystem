@@ -1,0 +1,67 @@
+[
+  ["teoria-da-computacao", "Teoria da Computação", {
+    "pt-BR": "Aulas, resumos e exercícios de teoria da computação.",
+    "en": "Lectures, notes, and exercises on the theory of computation.",
+    "es-419": "Clases, apuntes y ejercicios de teoría de la computación."
+  }],
+  ["introducao-a-programacao-orientada-a-objetos", "Introdução à Programação Orientada a Objetos", {
+    "pt-BR": "Aulas e exercícios introdutórios de orientação a objetos.",
+    "en": "Introductory object-oriented programming lessons and exercises.",
+    "es-419": "Clases y ejercicios introductorios de programación orientada a objetos."
+  }],
+  ["desenvolvimento-de-sistemas", "Desenvolvimento de Sistemas", {
+    "pt-BR": "Exercícios de desenvolvimento de sistemas orientados a objetos.",
+    "en": "Exercises on developing object-oriented systems.",
+    "es-419": "Ejercicios de desarrollo de sistemas orientados a objetos."
+  }],
+  ["organizacao-e-arquitetura-de-computadores", "Organização e Arquitetura de Computadores", {
+    "pt-BR": "Aulas, resumos e exercícios sobre arquitetura de computadores.",
+    "en": "Lectures, notes, and exercises on computer architecture.",
+    "es-419": "Clases, apuntes y ejercicios sobre arquitectura de computadoras."
+  }],
+  ["banco-de-dados", "Banco de Dados", {
+    "pt-BR": "Aulas, resumos e exercícios de bancos de dados.",
+    "en": "Lectures, notes, and exercises on databases.",
+    "es-419": "Clases, apuntes y ejercicios de bases de datos."
+  }],
+  ["programacao-paralela-e-distribuida", "Programação Paralela e Distribuída", {
+    "pt-BR": "Aulas e exercícios de programação paralela e computação distribuída.",
+    "en": "Coursework in parallel programming and distributed computing.",
+    "es-419": "Clases y ejercicios de programación paralela y computación distribuida."
+  }],
+  ["game-craps", "Engenharia de Software — Craps", {
+    "pt-BR": "Jogo de dados desenvolvido na disciplina de análise e projeto de sistemas.",
+    "en": "A dice game built for a systems analysis and design course.",
+    "es-419": "Juego de dados desarrollado en un curso de análisis y diseño de sistemas."
+  }],
+  ["prolog-language", "Prolog", {
+    "pt-BR": "Aulas e exercícios de programação lógica em Prolog.",
+    "en": "Lessons and exercises in logic programming with Prolog.",
+    "es-419": "Clases y ejercicios de programación lógica con Prolog."
+  }],
+  ["compiladores", "Compiladores", {
+    "pt-BR": "Aulas, resumos e exercícios de introdução a compiladores.",
+    "en": "Introductory compiler lectures, notes, and exercises.",
+    "es-419": "Clases, apuntes y ejercicios de introducción a los compiladores."
+  }],
+  ["inteligencia-artificial", "Inteligência Artificial", {
+    "pt-BR": "Aulas e exercícios da disciplina de sistemas inteligentes.",
+    "en": "Lectures and exercises from an intelligent systems course.",
+    "es-419": "Clases y ejercicios de un curso de sistemas inteligentes."
+  }],
+  ["redes-de-computadores", "Redes de Computadores", {
+    "pt-BR": "Aulas e exercícios de redes, gerenciamento e telecomunicações.",
+    "en": "Coursework in networking, network management, and telecommunications.",
+    "es-419": "Clases y ejercicios de redes, administración y telecomunicaciones."
+  }],
+  ["seguranca-de-redes", "Segurança de Redes", {
+    "pt-BR": "Aulas, resumos e exercícios de segurança da informação.",
+    "en": "Lectures, notes, and exercises on information security.",
+    "es-419": "Clases, apuntes y ejercicios de seguridad de la información."
+  }],
+  ["forecast-of-time-series-with-stock-data", "Previsão de Séries Temporais", {
+    "pt-BR": "Trabalho de conclusão que compara técnicas de previsão em mercados financeiros.",
+    "en": "A capstone project comparing forecasting techniques for financial time series.",
+    "es-419": "Trabajo final que compara técnicas de pronóstico de series financieras."
+  }]
+]

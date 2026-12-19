@@ -3,7 +3,15 @@
 ![License](https://img.shields.io/badge/Code%20License-MIT-blue.svg)
 <!-- [![Hits](https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2Fbrunocampos01%2Funderstanding-the-python-ecosystem&count_bg=%233D81C8&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Views&edge_flat=false)](https://hits.seeyoufarm.com)
  -->
-This project focuses on understanding the language ecosystem, not getting into programming details.
+## Learn Python
+
+Start the free **[Curso de Python](https://brunocampos01.github.io/understanding-the-python-ecosystem/)** in Portuguese, [English](https://brunocampos01.github.io/understanding-the-python-ecosystem/en/) or [Spanish](https://brunocampos01.github.io/understanding-the-python-ecosystem/es/). Browse the [notebooks and syllabus](course/) or open each lesson in Colab. Lessons without a translation are shown in Portuguese.
+
+Course text is licensed under [CC BY-SA 4.0](course/LICENSE) and course code under [MIT](course/LICENSE-CODE).
+
+## Understand the Python ecosystem
+
+Explore the guide below for environments, packaging, Python internals and development tools.
 
 # Summary
 
@@ -73,7 +81,7 @@ Extra topics.
 
 | Folder | What you find there |
 | ------ | ------------------- |
-| [`curso_basico_python_brunocampos01/`](curso_basico_python_brunocampos01) | A Python course in Portuguese, as Jupyter notebooks: basics, advanced topics, object orientation, design patterns and data structures |
+| [`course/`](course) | A multilingual Python course, as Jupyter notebooks: basics, advanced topics, object orientation, design patterns and data structures |
 | [`structure_python_files/`](structure_python_files) | How to structure a script with `main()` and `if __name__ == "__main__"` |
 | [`fundamentals/`](fundamentals) | Small examples: arguments, argument unpacking, docstrings, iterators and tracebacks |
 | [`example_imports/`](example_imports) | Import styles, and how to find data files with `__file__` |

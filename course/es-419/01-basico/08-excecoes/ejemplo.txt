@@ -1,0 +1,3 @@
+Python es divertido.
+Estamos aprendiendo a leer archivos.
+Esta es la tercera línea.

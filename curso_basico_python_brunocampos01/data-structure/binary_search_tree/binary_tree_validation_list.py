@@ -5,12 +5,12 @@ class Tree:
         self.i = None
 
 
-def initializeTreeA():
-    """"
-     2
-   /   \
-   1    3
-   """
+def initialize_tree_a():
+    r"""
+      2
+     / \
+    1   3
+    """
     root = Tree()
     root.i = 2
 
@@ -26,15 +26,15 @@ def initializeTreeA():
     return root
 
 
-def initializeTreeB():
-    """"
+def initialize_tree_b():
+    r"""
     Is this a binary tree, or a binary search tree?
-    B: Is not a BST (7 > 6)
-                    6
-                    / \
-                  4   10
-                 / \    \
-                1   7    12
+    B: Is not a BST (7 > 6, but 7 is in the left subtree of 6)
+          6
+        /   \
+       4     10
+      / \      \
+     1   7      12
     """
     root = Tree()
     root.i = 6
@@ -65,12 +65,12 @@ def initializeTreeB():
     return root
 
 
-def printTree(node, level):
+def print_tree(node, level):
     print(str(node.i) + "| level " + str(level))
     if node.left is not None:
-        printTree(node.left, level + 1)
+        print_tree(node.left, level + 1)
     if node.right is not None:
-        printTree(node.right, level + 1)
+        print_tree(node.right, level + 1)
 
 
 def find(node, value, level):
@@ -82,7 +82,7 @@ def find(node, value, level):
         print("Not found")
         return False
     if value == node.i:
-        print("found = {}, level = {}".format(node.i, level))
+        print(f"found = {node.i}, level = {level}")
         return True
     if value < node.i:
         return find(node.left, value, level + 1)
@@ -116,12 +116,12 @@ def validation_tree(node):
 
 def main():
     print("Tree A")
-    printTree(initializeTreeA(), 0)
-    validation_tree(initializeTreeA())
+    print_tree(initialize_tree_a(), 0)
+    validation_tree(initialize_tree_a())
 
     print("\nTree B")
-    printTree(initializeTreeB(), 0)
-    validation_tree(initializeTreeB())
+    print_tree(initialize_tree_b(), 0)
+    validation_tree(initialize_tree_b())
 
 
 if __name__ == "__main__":

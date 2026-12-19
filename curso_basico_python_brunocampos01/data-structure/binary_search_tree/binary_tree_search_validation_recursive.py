@@ -1,5 +1,4 @@
-MIN = -999
-MAX = 999
+import math
 
 
 class Tree:
@@ -9,11 +8,11 @@ class Tree:
         self.i = None
 
 
-def initializeTreeA():
-    """"
+def initialize_tree_a():
+    r"""
       2
-    /   \
-    1    3
+     / \
+    1   3
     """
     root = Tree()
     root.i = 2
@@ -30,15 +29,15 @@ def initializeTreeA():
     return root
 
 
-def initializeTreeB():
-    """"
+def initialize_tree_b():
+    r"""
     Is this a binary tree, or a binary search tree?
-    B: Is not a BST (7 > 6)
-                    6
-                    / \
-                  4   10
-                 / \    \
-                1   7    12
+    B: Is not a BST (7 > 6, but 7 is in the left subtree of 6)
+          6
+        /   \
+       4     10
+      / \      \
+     1   7      12
     """
     root = Tree()
     root.i = 6
@@ -69,50 +68,46 @@ def initializeTreeB():
     return root
 
 
-def printTree(node, level):
+def print_tree(node, level):
     print(str(node.i) + "| level " + str(level))
     if node.left is not None:
-        printTree(node.left, level + 1)
+        print_tree(node.left, level + 1)
     if node.right is not None:
-        printTree(node.right, level + 1)
+        print_tree(node.right, level + 1)
 
 
-def validation_tree(node, mini, maxi):
+def validation_tree(node, mini=-math.inf, maxi=math.inf):
     """
     Function to validate if tree is a valid BST.
 
-    - First, walk the left edge of the tree until reaching a leaf
-    - If going left, the max must be the parent node
-    - If going right, the min must be the parent node
+    - Each node must be inside the (mini, maxi] range set by its parents.
+    - If going left, the max becomes the parent node.
+    - If going right, the min becomes the parent node.
+
+    The default range is unbounded, so any value fits at the root.
     """
     if node is None:
         return True
 
     print("Validation node:", node.i)
 
-    if node.i <= mini:
+    if node.i <= mini or node.i > maxi:
         print("Tree not valid in node =", node.i)
         return False
 
-    if node.i > maxi:
-        print("Tree not valid in node =", node.i)
-        return False
-
-    left_valid = validation_tree(node.left, mini, node.i)
-    right_valid = validation_tree(node.right, node.i, maxi)
-
-    return left_valid and right_valid
+    return (validation_tree(node.left, mini, node.i)
+            and validation_tree(node.right, node.i, maxi))
 
 
 def main():
     print("Tree A")
-    printTree(initializeTreeA(), 0)
-    result_a = validation_tree(initializeTreeA(), MIN, MAX)
+    print_tree(initialize_tree_a(), 0)
+    result_a = validation_tree(initialize_tree_a())
     print(f"Tree A valid: {result_a}")
 
     print("\nTree B")
-    printTree(initializeTreeB(), 0)
-    result_b = validation_tree(initializeTreeB(), MIN, MAX)
+    print_tree(initialize_tree_b(), 0)
+    result_b = validation_tree(initialize_tree_b())
     print(f"Tree B valid: {result_b}")
 
 

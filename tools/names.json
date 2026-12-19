@@ -1,0 +1,23 @@
+{
+  "pt-BR": {
+    "01-basico": "Básico", "02-avancado": "Avançado", "03-orientacao-a-objeto": "Orientação a Objeto", "04-padroes-de-projeto": "Padrões de Projeto", "05-estruturas-de-dados": "Estruturas de Dados",
+    "01-introducao": "Introdução", "02-estruturas-e-lacos": "Estruturas e Laços", "03-listas": "Listas", "04-funcoes": "Funções", "05-strings": "Strings", "06-arquivos": "Arquivos", "07-dicionarios": "Dicionários", "08-excecoes": "Exceções", "09-conjuntos": "Conjuntos",
+    "01-topicos-avancados": "Tópicos Avançados", "02-armazenamento-de-dados": "Armazenamento de Dados", "03-iteracoes": "Iterações", "04-pytest": "pytest", "05-ferramentas-de-sistema": "Ferramentas de Sistema", "06-execucao-paralela": "Execução Paralela", "07-internet": "Internet", "08-ecossistema-python": "Ecossistema Python",
+    "02-criacionais": "Criacionais", "03-estruturais": "Estruturais", "04-comportamentais": "Comportamentais",
+    "01-listas-vetores-e-matrizes": "Listas, Vetores e Matrizes", "02-pilhas": "Pilhas", "03-filas": "Filas", "04-arvore-binaria-de-busca": "Árvore Binária de Busca", "05-bibliotecas-python": "Bibliotecas Python"
+  },
+  "en": {
+    "01-basico": "Basics", "02-avancado": "Advanced", "03-orientacao-a-objeto": "Object-Oriented Programming", "04-padroes-de-projeto": "Design Patterns", "05-estruturas-de-dados": "Data Structures",
+    "01-introducao": "Introduction", "02-estruturas-e-lacos": "Control Flow and Loops", "03-listas": "Lists", "04-funcoes": "Functions", "05-strings": "Strings", "06-arquivos": "Files", "07-dicionarios": "Dictionaries", "08-excecoes": "Exceptions", "09-conjuntos": "Sets",
+    "01-topicos-avancados": "Advanced Topics", "02-armazenamento-de-dados": "Data Storage", "03-iteracoes": "Iteration", "04-pytest": "pytest", "05-ferramentas-de-sistema": "System Tools", "06-execucao-paralela": "Parallel Execution", "07-internet": "Networking", "08-ecossistema-python": "Python Ecosystem",
+    "02-criacionais": "Creational", "03-estruturais": "Structural", "04-comportamentais": "Behavioral",
+    "01-listas-vetores-e-matrizes": "Lists, Vectors and Matrices", "02-pilhas": "Stacks", "03-filas": "Queues", "04-arvore-binaria-de-busca": "Binary Search Trees", "05-bibliotecas-python": "Python Libraries"
+  },
+  "es-419": {
+    "01-basico": "Fundamentos", "02-avancado": "Avanzado", "03-orientacao-a-objeto": "Programación Orientada a Objetos", "04-padroes-de-projeto": "Patrones de Diseño", "05-estruturas-de-dados": "Estructuras de Datos",
+    "01-introducao": "Introducción", "02-estruturas-e-lacos": "Control de Flujo y Bucles", "03-listas": "Listas", "04-funcoes": "Funciones", "05-strings": "Cadenas", "06-arquivos": "Archivos", "07-dicionarios": "Diccionarios", "08-excecoes": "Excepciones", "09-conjuntos": "Conjuntos",
+    "01-topicos-avancados": "Temas Avanzados", "02-armazenamento-de-dados": "Almacenamiento de Datos", "03-iteracoes": "Iteración", "04-pytest": "pytest", "05-ferramentas-de-sistema": "Herramientas del Sistema", "06-execucao-paralela": "Ejecución Paralela", "07-internet": "Redes", "08-ecossistema-python": "Ecosistema de Python",
+    "02-criacionais": "Creacionales", "03-estruturais": "Estructurales", "04-comportamentais": "De Comportamiento",
+    "01-listas-vetores-e-matrizes": "Listas, Vectores y Matrices", "02-pilhas": "Pilas", "03-filas": "Colas", "04-arvore-binaria-de-busca": "Árboles Binarios de Búsqueda", "05-bibliotecas-python": "Bibliotecas de Python"
+  }
+}

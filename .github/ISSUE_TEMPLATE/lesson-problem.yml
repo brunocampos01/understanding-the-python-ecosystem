@@ -1,0 +1,16 @@
+name: Problem in a Lesson
+description: Report a problem with an existing Lesson.
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what should happen?
+      description: Include the cell or text, and the steps to reproduce a code problem.
+    validations:
+      required: true
